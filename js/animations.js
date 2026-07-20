@@ -1,32 +1,14 @@
 class SiteAnimations {
   static init() {
-    this.initScrollAnimations();
     this.initTiltCards();
     this.initMagneticButtons();
     this.initCounters();
-    this.initParallax();
     this.initGSAPAnimations();
     this.initFloatingIcons();
   }
 
   static initGSAPAnimations() {
     if (typeof gsap === 'undefined') return;
-
-    gsap.registerEffect && gsap.registerEffect({
-      name: 'fadeInUp',
-      effect: (targets, config) => gsap.from(targets, {
-        y: config.y || 60,
-        opacity: 0,
-        duration: config.duration || 1,
-        stagger: config.stagger || 0.1,
-        ease: 'power3.out',
-        scrollTrigger: config.trigger ? {
-          trigger: config.trigger,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse'
-        } : undefined
-      })
-    });
 
     const heroTitle = document.querySelector('.hero-title');
     if (heroTitle) {
@@ -101,49 +83,6 @@ class SiteAnimations {
         ease: 'power3.out'
       });
     }
-
-    gsap.utils.toArray('.section-header[data-gsap]').forEach(header => {
-      gsap.from(header, {
-        y: 50,
-        opacity: 0,
-        duration: 1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: header,
-          start: 'top 80%',
-          toggleActions: 'play none none reverse'
-        }
-      });
-    });
-
-    document.querySelectorAll('.glass-card, .service-card, .why-card, .tech-card, .industry-card, .testimonial-card, .career-card, .portfolio-card').forEach(card => {
-      if (card.closest('.stagger-container')) return;
-      gsap.from(card, {
-        y: 50,
-        opacity: 0,
-        duration: 0.7,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: card,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse'
-        }
-      });
-    });
-
-    gsap.utils.toArray('.stat-item').forEach(stat => {
-      gsap.from(stat, {
-        scale: 0.8,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'back.out(1.7)',
-        scrollTrigger: {
-          trigger: stat,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse'
-        }
-      });
-    });
   }
 
   static initFloatingIcons() {
@@ -162,28 +101,6 @@ class SiteAnimations {
           ease: 'sine.inOut'
         });
       }
-    });
-  }
-
-  static initScrollAnimations() {
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          if (entry.target.dataset.delay) {
-            entry.target.style.transitionDelay = entry.target.dataset.delay + 'ms';
-          }
-        }
-      });
-    }, observerOptions);
-
-    document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right, .fade-in-scale, .stagger-item').forEach(el => {
-      observer.observe(el);
     });
   }
 
@@ -230,77 +147,38 @@ class SiteAnimations {
   }
 
   static initCounters() {
-    const observerOptions = {
-      threshold: 0.5
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const el = entry.target;
-          const target = parseInt(el.dataset.count, 10);
-          if (isNaN(target)) return;
-
-          if (typeof gsap !== 'undefined') {
-            const obj = { val: 0 };
-            gsap.to(obj, {
-              val: target,
-              duration: 2,
-              ease: 'power3.out',
-              onUpdate: () => {
-                el.textContent = Math.floor(obj.val).toLocaleString();
-              }
-            });
-          } else {
-            const duration = 2000;
-            const startTime = performance.now();
-            function update(currentTime) {
-              const elapsed = currentTime - startTime;
-              const progress = Math.min(elapsed / duration, 1);
-              const eased = 1 - Math.pow(1 - progress, 3);
-              const current = Math.floor(eased * target);
-              el.textContent = current.toLocaleString();
-              if (progress < 1) requestAnimationFrame(update);
-              else el.textContent = target.toLocaleString();
-            }
-            requestAnimationFrame(update);
-          }
-          observer.unobserve(el);
-        }
-      });
-    }, observerOptions);
-
     document.querySelectorAll('.counter-value').forEach(el => {
-      observer.observe(el);
-    });
-  }
+      const target = parseInt(el.dataset.count, 10);
+      if (isNaN(target)) return;
 
-  static initParallax() {
-    window.addEventListener('scroll', () => {
-      const scrolled = window.pageYOffset;
-      document.querySelectorAll('.parallax').forEach(el => {
-        const speed = parseFloat(el.dataset.speed) || 0.5;
-        el.style.transform = `translateY(${scrolled * speed}px)`;
-      });
+      if (typeof gsap !== 'undefined') {
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: target,
+          duration: 2,
+          ease: 'power3.out',
+          onUpdate: () => {
+            el.textContent = Math.floor(obj.val).toLocaleString();
+          }
+        });
+      } else {
+        const duration = 2000;
+        const startTime = performance.now();
+        function update(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = Math.floor(eased * target);
+          el.textContent = current.toLocaleString();
+          if (progress < 1) requestAnimationFrame(update);
+          else el.textContent = target.toLocaleString();
+        }
+        requestAnimationFrame(update);
+      }
     });
-  }
-}
-
-class AOSFallback {
-  static init() {
-    if (typeof AOS !== 'undefined') {
-      AOS.init({
-        duration: 800,
-        once: true,
-        offset: 100,
-        easing: 'ease-out-cubic'
-      });
-    } else {
-      SiteAnimations.initScrollAnimations();
-    }
   }
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { SiteAnimations, AOSFallback };
+  module.exports = { SiteAnimations };
 }
