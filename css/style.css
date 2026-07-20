@@ -660,6 +660,143 @@ ul {
   50% { transform: translateX(-50%) translateY(10px); }
 }
 
+/* ============================================
+   HERO VIDEO BACKGROUND
+   ============================================ */
+.hero-video-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.hero-video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-primary);
+  z-index: 0;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ============================================
+   ANIMATED SVG SECTION DIVIDERS
+   ============================================ */
+.section-divider {
+  position: relative;
+  width: 100%;
+  height: 80px;
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.section-divider svg {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.section-divider svg path {
+  fill: var(--bg-secondary);
+}
+
+.section-divider.flip svg {
+  transform: rotate(180deg);
+}
+
+.section-divider.accent svg path {
+  fill: var(--bg-primary);
+}
+
+@keyframes waveMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.section-divider.animated svg path {
+  animation: waveMove 8s linear infinite;
+}
+
+.section-divider.animated svg path > animate {
+  display: block;
+}
+
+/* ============================================
+   FLOATING TECH ICONS
+   ============================================ */
+.float-icon {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.12;
+  z-index: 0;
+}
+
+.float-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-floating-icons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-floating-icons .float-icon {
+  opacity: 0.08;
+}
+
+/* ============================================
+   GLOW TEXT
+   ============================================ */
+.glow-text {
+  text-shadow: 0 0 40px rgba(37,99,235,0.3), 0 0 80px rgba(37,99,235,0.15);
+}
+
+/* ============================================
+   ANIMATED GRADIENT BORDER
+   ============================================ */
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+  background-size: 300% 300%;
+  animation: gradientShift 4s ease-in-out infinite;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gradient-border:hover::before {
+  opacity: 1;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
 .hero-stats {
   display: flex;
   gap: 48px;

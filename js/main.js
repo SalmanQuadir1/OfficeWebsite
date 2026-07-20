@@ -11,6 +11,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initPageTransition();
 
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+
   if (typeof SiteAnimations !== 'undefined') {
     SiteAnimations.init();
   }

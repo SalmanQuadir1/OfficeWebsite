@@ -3,9 +3,166 @@ class SiteAnimations {
     this.initScrollAnimations();
     this.initTiltCards();
     this.initMagneticButtons();
-    this.initTextReveal();
     this.initCounters();
     this.initParallax();
+    this.initGSAPAnimations();
+    this.initFloatingIcons();
+  }
+
+  static initGSAPAnimations() {
+    if (typeof gsap === 'undefined') return;
+
+    gsap.registerEffect && gsap.registerEffect({
+      name: 'fadeInUp',
+      effect: (targets, config) => gsap.from(targets, {
+        y: config.y || 60,
+        opacity: 0,
+        duration: config.duration || 1,
+        stagger: config.stagger || 0.1,
+        ease: 'power3.out',
+        scrollTrigger: config.trigger ? {
+          trigger: config.trigger,
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        } : undefined
+      })
+    });
+
+    const heroTitle = document.querySelector('.hero-title');
+    if (heroTitle) {
+      const chars = heroTitle.textContent.trim().split('');
+      heroTitle.innerHTML = '';
+      const wrapper = document.createElement('span');
+      wrapper.style.display = 'inline-block';
+      chars.forEach((char, i) => {
+        const span = document.createElement('span');
+        span.textContent = char === ' ' ? '\u00A0' : char;
+        span.style.display = 'inline-block';
+        span.style.opacity = '0';
+        span.style.transform = 'translateY(40px) rotateX(40deg)';
+        span.style.transition = `opacity 0.6s ease, transform 0.6s ease`;
+        span.style.transitionDelay = `${i * 0.03}s`;
+        wrapper.appendChild(span);
+      });
+      heroTitle.innerHTML = '';
+      heroTitle.appendChild(wrapper);
+
+      requestAnimationFrame(() => {
+        wrapper.querySelectorAll('span').forEach((span, i) => {
+          setTimeout(() => {
+            span.style.opacity = '1';
+            span.style.transform = 'translateY(0) rotateX(0deg)';
+          }, i * 30);
+        });
+      });
+    }
+
+    const heroSubtitle = document.querySelector('.hero-subtitle');
+    if (heroSubtitle) {
+      gsap.from(heroSubtitle, {
+        y: 30,
+        opacity: 0,
+        duration: 1,
+        delay: 0.8,
+        ease: 'power3.out'
+      });
+    }
+
+    const heroActions = document.querySelector('.hero-actions');
+    if (heroActions) {
+      gsap.from(heroActions.children, {
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        delay: 1.2,
+        ease: 'back.out(1.7)'
+      });
+    }
+
+    const heroBadge = document.querySelector('.hero-badge');
+    if (heroBadge) {
+      gsap.from(heroBadge, {
+        y: 20,
+        opacity: 0,
+        duration: 0.6,
+        delay: 0.3,
+        ease: 'power3.out'
+      });
+    }
+
+    const heroStats = document.querySelector('.hero-stats');
+    if (heroStats) {
+      gsap.from(heroStats, {
+        y: 40,
+        opacity: 0,
+        duration: 1,
+        delay: 1.6,
+        ease: 'power3.out'
+      });
+    }
+
+    gsap.utils.toArray('.section-header[data-gsap]').forEach(header => {
+      gsap.from(header, {
+        y: 50,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: header,
+          start: 'top 80%',
+          toggleActions: 'play none none reverse'
+        }
+      });
+    });
+
+    document.querySelectorAll('.glass-card, .service-card, .why-card, .tech-card, .industry-card, .testimonial-card, .career-card, .portfolio-card').forEach(card => {
+      if (card.closest('.stagger-container')) return;
+      gsap.from(card, {
+        y: 50,
+        opacity: 0,
+        duration: 0.7,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        }
+      });
+    });
+
+    gsap.utils.toArray('.stat-item').forEach(stat => {
+      gsap.from(stat, {
+        scale: 0.8,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'back.out(1.7)',
+        scrollTrigger: {
+          trigger: stat,
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        }
+      });
+    });
+  }
+
+  static initFloatingIcons() {
+    document.querySelectorAll('.float-icon').forEach(icon => {
+      const delay = parseFloat(icon.dataset.delay) || 0;
+      const duration = parseFloat(icon.dataset.duration) || 3;
+      const distance = parseFloat(icon.dataset.distance) || 15;
+
+      if (typeof gsap !== 'undefined') {
+        gsap.to(icon, {
+          y: distance,
+          duration: duration,
+          delay: delay,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+      }
+    });
   }
 
   static initScrollAnimations() {
@@ -72,17 +229,6 @@ class SiteAnimations {
     });
   }
 
-  static initTextReveal() {
-    document.querySelectorAll('.reveal-text').forEach(el => {
-      const text = el.textContent.trim();
-      el.innerHTML = '';
-      const span = document.createElement('span');
-      span.className = 'reveal-inner';
-      span.textContent = text;
-      el.appendChild(span);
-    });
-  }
-
   static initCounters() {
     const observerOptions = {
       threshold: 0.5
@@ -94,23 +240,31 @@ class SiteAnimations {
           const el = entry.target;
           const target = parseInt(el.dataset.count, 10);
           if (isNaN(target)) return;
-          const duration = 2000;
-          const startTime = performance.now();
 
-          function update(currentTime) {
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            const current = Math.floor(eased * target);
-            el.textContent = current.toLocaleString();
-            if (progress < 1) {
-              requestAnimationFrame(update);
-            } else {
-              el.textContent = target.toLocaleString();
+          if (typeof gsap !== 'undefined') {
+            const obj = { val: 0 };
+            gsap.to(obj, {
+              val: target,
+              duration: 2,
+              ease: 'power3.out',
+              onUpdate: () => {
+                el.textContent = Math.floor(obj.val).toLocaleString();
+              }
+            });
+          } else {
+            const duration = 2000;
+            const startTime = performance.now();
+            function update(currentTime) {
+              const elapsed = currentTime - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const current = Math.floor(eased * target);
+              el.textContent = current.toLocaleString();
+              if (progress < 1) requestAnimationFrame(update);
+              else el.textContent = target.toLocaleString();
             }
+            requestAnimationFrame(update);
           }
-
-          requestAnimationFrame(update);
           observer.unobserve(el);
         }
       });

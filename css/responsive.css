@@ -345,6 +345,21 @@
   }
 }
 
+/* Video Background Responsive */
+@media (max-width: 768px) {
+  .hero-video-bg {
+    display: none;
+  }
+
+  .hero-floating-icons {
+    display: none;
+  }
+
+  .section-divider {
+    height: 40px;
+  }
+}
+
 /* Small Mobile (400px) */
 @media (max-width: 400px) {
   html {
@@ -411,7 +426,11 @@
   .preloader,
   .hero-canvas,
   .hero-floating-shapes,
-  .hero-aurora {
+  .hero-aurora,
+  .hero-video-bg,
+  .hero-video-overlay,
+  .hero-floating-icons,
+  .section-divider {
     display: none !important;
   }
 

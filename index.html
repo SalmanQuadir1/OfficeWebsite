@@ -55,6 +55,10 @@
 
 <main>
   <section class="hero-section" id="home">
+    <video class="hero-video-bg" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80">
+      <source src="https://videos.pexels.com/video-files/5495858/5495858-uhd_3840_2160_30fps.mp4" type="video/mp4">
+    </video>
+    <div class="hero-video-overlay"></div>
     <div class="hero-aurora"></div>
     <canvas id="hero-canvas"></canvas>
     <div class="hero-floating-shapes">
@@ -62,28 +66,45 @@
       <div class="hero-shape"></div>
       <div class="hero-shape"></div>
     </div>
+    <div class="hero-floating-icons">
+      <div class="float-icon" style="top:15%;left:5%;width:48px;height:48px;" data-delay="0" data-duration="4" data-distance="20">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="float-icon" style="top:70%;left:8%;width:36px;height:36px;" data-delay="0.5" data-duration="3.5" data-distance="15">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <div class="float-icon" style="top:25%;right:6%;width:40px;height:40px;" data-delay="1" data-duration="5" data-distance="25">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>
+      </div>
+      <div class="float-icon" style="top:60%;right:10%;width:32px;height:32px;" data-delay="0.3" data-duration="4.5" data-distance="18">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1010 10 4 4 0 01-4-4 10 10 0 00-6-6z"/><path d="M8.5 8.5a7 7 0 007 7"/></svg>
+      </div>
+      <div class="float-icon" style="top:40%;left:50%;width:28px;height:28px;" data-delay="0.8" data-duration="3" data-distance="12">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+    </div>
     <div class="container" style="position:relative;z-index:2;">
       <div class="hero-content">
         <div class="hero-badge">
           <span class="hero-badge-dot"></span>
           Pioneering Digital Innovation Since 2020
         </div>
-        <h1 class="hero-title reveal-text">
+        <h1 class="hero-title">
           Engineering the <span class="highlight">Future</span> of Digital Innovation
         </h1>
-        <p class="hero-subtitle fade-in">
+        <p class="hero-subtitle">
           We build enterprise software, AI solutions, cloud platforms, mobile applications, ERP systems, and digital transformation solutions for businesses worldwide.
         </p>
         <div class="hero-actions">
           <a href="services.html" class="btn btn-primary magnetic-btn">
-            Explore Services
+            <span>Explore Services</span>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
           <a href="contact.html" class="btn btn-secondary magnetic-btn">
             Contact Us
           </a>
         </div>
-        <div class="hero-stats fade-in">
+        <div class="hero-stats">
           <div class="hero-stat">
             <div class="hero-stat-number"><span class="counter-value" data-count="150">0</span>+</div>
             <div class="hero-stat-label">Projects Delivered</div>
@@ -108,6 +129,12 @@
       <div class="scroll-line"></div>
     </div>
   </section>
+
+  <div class="section-divider animated">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1350,40 1440,40 L1440,80 L0,80 Z">
+    </svg>
+  </div>
 
   <section class="section" id="about">
     <div class="container">
@@ -156,9 +183,15 @@
     </div>
   </section>
 
+  <div class="section-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0,30 C360,60 720,0 1080,30 C1260,45 1350,30 1440,30 L1440,60 L0,60 Z"></path>
+    </svg>
+  </div>
+
   <section class="section section-dark" id="why-us">
     <div class="container">
-      <div class="section-header" data-aos="fade-up">
+      <div class="section-header" data-aos="fade-up" data-gsap="true">
         <div class="section-tag">Why Choose Us</div>
         <h2 class="section-title">Built for Excellence, Driven by Innovation</h2>
         <p class="section-subtitle">We combine technical excellence with business acumen to deliver solutions that make a difference.</p>
@@ -212,7 +245,7 @@
 
   <section class="section" id="services">
     <div class="container">
-      <div class="section-header" data-aos="fade-up">
+      <div class="section-header" data-aos="fade-up" data-gsap="true">
         <div class="section-tag">Our Services</div>
         <h2 class="section-title">Comprehensive Technology Solutions</h2>
         <p class="section-subtitle">From concept to deployment, we deliver end-to-end software solutions that transform businesses.</p>
@@ -342,9 +375,15 @@
     </div>
   </section>
 
+  <div class="section-divider flip">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0,30 C360,60 720,0 1080,30 C1260,45 1350,30 1440,30 L1440,60 L0,60 Z"></path>
+    </svg>
+  </div>
+
   <section class="section section-dark" id="technologies">
     <div class="container">
-      <div class="section-header" data-aos="fade-up">
+      <div class="section-header" data-aos="fade-up" data-gsap="true">
         <div class="section-tag">Technology Stack</div>
         <h2 class="section-title">Modern Technologies, Proven Results</h2>
         <p class="section-subtitle">We leverage the most advanced and reliable technologies to build world-class solutions.</p>
@@ -416,7 +455,7 @@
 
   <section class="section" id="process">
     <div class="container">
-      <div class="section-header" data-aos="fade-up">
+      <div class="section-header" data-aos="fade-up" data-gsap="true">
         <div class="section-tag">Development Process</div>
         <h2 class="section-title">How We Bring Ideas to Life</h2>
         <p class="section-subtitle">Our proven development methodology ensures timely delivery, quality outcomes, and transparent collaboration.</p>
@@ -461,9 +500,15 @@
     </div>
   </section>
 
+  <div class="section-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0,30 C360,60 720,0 1080,30 C1260,45 1350,30 1440,30 L1440,60 L0,60 Z"></path>
+    </svg>
+  </div>
+
   <section class="section section-dark" id="industries">
     <div class="container">
-      <div class="section-header" data-aos="fade-up">
+      <div class="section-header" data-aos="fade-up" data-gsap="true">
         <div class="section-tag">Industries We Serve</div>
         <h2 class="section-title">Transforming Industries Through Technology</h2>
         <p class="section-subtitle">We bring deep domain expertise across multiple industries to deliver specialized solutions.</p>
@@ -515,7 +560,7 @@
 
   <section class="section" id="portfolio">
     <div class="container">
-      <div class="section-header" data-aos="fade-up">
+      <div class="section-header" data-aos="fade-up" data-gsap="true">
         <div class="section-tag">Featured Projects</div>
         <h2 class="section-title">Our Recent Work</h2>
         <p class="section-subtitle">Showcasing some of the transformative solutions we've delivered for our clients.</p>
@@ -576,6 +621,12 @@
     </div>
   </section>
 
+  <div class="section-divider flip">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0,30 C360,60 720,0 1080,30 C1260,45 1350,30 1440,30 L1440,60 L0,60 Z"></path>
+    </svg>
+  </div>
+
   <section class="stats-section section" id="stats">
     <div class="container">
       <div class="stats-grid">
@@ -599,9 +650,15 @@
     </div>
   </section>
 
+  <div class="section-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0,30 C360,60 720,0 1080,30 C1260,45 1350,30 1440,30 L1440,60 L0,60 Z"></path>
+    </svg>
+  </div>
+
   <section class="section" id="testimonials">
     <div class="container">
-      <div class="section-header" data-aos="fade-up">
+      <div class="section-header" data-aos="fade-up" data-gsap="true">
         <div class="section-tag">Client Testimonials</div>
         <h2 class="section-title">What Our Clients Say</h2>
         <p class="section-subtitle">Hear from our clients about their experience working with Alamdar Software.</p>
@@ -644,9 +701,15 @@
     </div>
   </section>
 
+  <div class="section-divider flip">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0,30 C360,60 720,0 1080,30 C1260,45 1350,30 1440,30 L1440,60 L0,60 Z"></path>
+    </svg>
+  </div>
+
   <section class="section section-dark" id="faq">
     <div class="container">
-      <div class="section-header" data-aos="fade-up">
+      <div class="section-header" data-aos="fade-up" data-gsap="true">
         <div class="section-tag">FAQ</div>
         <h2 class="section-title">Frequently Asked Questions</h2>
         <p class="section-subtitle">Everything you need to know about working with Alamdar Software.</p>
@@ -722,9 +785,15 @@
     </div>
   </section>
 
+  <div class="section-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0,30 C360,60 720,0 1080,30 C1260,45 1350,30 1440,30 L1440,60 L0,60 Z"></path>
+    </svg>
+  </div>
+
   <section class="section" id="contact">
     <div class="container">
-      <div class="section-header" data-aos="fade-up">
+      <div class="section-header" data-aos="fade-up" data-gsap="true">
         <div class="section-tag">Contact Us</div>
         <h2 class="section-title">Let's Build Something Amazing</h2>
         <p class="section-subtitle">Ready to start your next project? Get in touch with us and let's discuss how we can help.</p>
